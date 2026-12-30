@@ -26,6 +26,9 @@ export const AuthContext = createContext<AuthContextType>({
   setUser: () => {},
 });
 
+/** Pages a signed-out visitor may stay on. */
+const PUBLIC_PATHS: string[] = [ROUTES.LOGIN, ROUTES.REGISTER, ROUTES.FORGOT_PASSWORD, ROUTES.ACCOUNT_RECOVERY];
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,7 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const token = Cookies.get("access_token");
     if (!token) {
       setLoading(false);
-      if (pathname !== ROUTES.LOGIN && pathname !== ROUTES.REGISTER) {
+      if (!PUBLIC_PATHS.includes(pathname)) {
         router.replace(ROUTES.LOGIN);
       }
       return;
@@ -55,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         Cookies.remove("access_token");
         Cookies.remove("refresh_token");
-        if (pathname !== ROUTES.LOGIN && pathname !== ROUTES.REGISTER) {
+        if (!PUBLIC_PATHS.includes(pathname)) {
           router.replace(ROUTES.LOGIN);
         }
       })
