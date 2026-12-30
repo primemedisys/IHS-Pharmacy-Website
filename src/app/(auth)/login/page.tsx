@@ -80,6 +80,12 @@ export default function LoginPage() {
             }}
           />
 
+          <Typography variant="body2" sx={{ textAlign: "right" }}>
+            <MuiLink component={NextLink} href={ROUTES.FORGOT_PASSWORD}>
+              Forgot password?
+            </MuiLink>
+          </Typography>
+
           <Button type="submit" size="large" variant="contained" fullWidth>
             Sign in
           </Button>
